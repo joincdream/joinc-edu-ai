@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인간-AI 메타인지 평가 레이더 차트</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-light: rgba(37, 99, 235, 0.2);
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      width: 100%;
+      max-width: 760px;
+      padding: 36px 32px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+      border: 1px solid #bfdbfe;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+    .stat-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-score {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .stat-score span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .stat-desc {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .notice-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #92400e;
+      line-height: 1.5;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="badge">SPS / SYNC / Aiming Thinking 학술 프레임워크 기반</div>
+      <h1>인간-AI 메타인지 평가 레이더 차트</h1>
+      <p class="subtitle">기술 에세이 집필 세션 실증 데이터 기반 역량 분석 (종합: 96.8 / 100)</p>
+      <div class="notice-box">
+        ⚠️ <strong>참고용 안내:</strong> 본 평가는 아직 단일 표준으로 완전히 확립되지 않은 프레임워크를 바탕으로, 정밀하게 파인튜닝되지 않은 대화 데이터와 프롬프트로 작성된 탐색적 결과입니다. 절대적 평가가 아닌 협업 방식 점검 및 성찰을 위한 <strong>참고 목적</strong>으로 활용하시기 바랍니다.
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="metacognitionRadar"></canvas>
+    </div>
+
+    <div class="cards-grid">
+      <div class="stat-card">
+        <div class="stat-title">① 목표 및 가드레일 (Advisor)</div>
+        <div class="stat-score">96 <span>/ 100</span></div>
+        <p class="stat-desc">목적 드리프트 즉시 감지, 제외 목록 및 탐색 스코프 통제</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">② 정보 유효성 검증 (Librarian)</div>
+        <div class="stat-score">94 <span>/ 100</span></div>
+        <p class="stat-desc">시간축/관점성 검증, 평균 회귀 극복 스펙트럼, 1차 사료 앵커링</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">③ 소크라테스 메타인지 (Tutor)</div>
+        <div class="stat-score">98 <span>/ 100</span></div>
+        <p class="stat-desc">케팔로스 문답 쿡북 유도, 비고츠키 비계와 심리적 안전감 정립</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">④ 거시적 서사 퇴고 (Editor)</div>
+        <div class="stat-score">97 <span>/ 100</span></div>
+        <p class="stat-desc">SAFe 시스템 사고 이식, 감독(Director) 주체성 및 텔레메트리 조율</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">⑤ 이종 패턴 암묵지 (Roommate)</div>
+        <div class="stat-score">99 <span>/ 100</span></div>
+        <p class="stat-desc">잡스 통섭·경영서 비유, 심층 구조 추출 및 개인 훈련 전략 도출</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      진단 등급: <strong>Level 5 - Master Director</strong> (메타인지적 능동 장착 100%)
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('metacognitionRadar').getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: [
+          ['① 목표 및 가드레일', '(Advisor / 96점)'],
+          ['② 정보 유효성 검증', '(Librarian / 94점)'],
+          ['③ 소크라테스 메타인지', '(Tutor / 98점)'],
+          ['④ 거시적 서사 퇴고', '(Editor / 97점)'],
+          ['⑤ 이종 패턴 암묵지', '(Roommate / 99점)']
+        ],
+        datasets: [{
+          label: '인간-AI 메타인지 발현 점수',
+          data: [96, 94, 98, 97, 99],
+          fill: true,
+          backgroundColor: 'rgba(37, 99, 235, 0.22)',
+          borderColor: '#2563eb',
+          borderWidth: 2.5,
+          pointBackgroundColor: '#2563eb',
+          pointBorderColor: '#ffffff',
+          pointHoverBackgroundColor: '#ffffff',
+          pointHoverBorderColor: '#2563eb',
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: '#0f172a',
+            titleFont: { family: 'Pretendard', size: 14, weight: 'bold' },
+            bodyFont: { family: 'Pretendard', size: 13 },
+            padding: 12,
+            cornerRadius: 8,
+            callbacks: {
+              label: function(context) {
+                return ' 점수: ' + context.parsed.r + ' / 100점';
+              }
+            }
+          }
+        },
+        scales: {
+          r: {
+            angleLines: {
+              color: '#cbd5e1',
+              lineWidth: 1
+            },
+            grid: {
+              color: '#e2e8f0',
+              circular: false
+            },
+            pointLabels: {
+              font: {
+                family: 'Pretendard',
+                size: 13,
+                weight: 'bold'
+              },
+              color: '#1e293b'
+            },
+            suggestedMin: 80,
+            suggestedMax: 100,
+            ticks: {
+              stepSize: 5,
+              backdropColor: 'transparent',
+              color: '#94a3b8',
+              font: { size: 10 }
+            }
+          }
+        },
+        animation: {
+          duration: 1200,
+          easing: 'easeOutQuart'
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -42,3 +42,14 @@ banner:
   detected_text: "🌐 English version is available for this content."
   switch_btn: "Switch to English"
   dismiss_btn: "Dismiss"
+
+search:
+  modal_title: "Search"
+  placeholder: "Search titles and contents (Cmd+K or /)"
+  no_results: "No results found."
+  results_count: " results found"
+  tab_all: "All"
+  tab_ko: "한국어"
+  tab_en: "English"
+  hint: "ESC to close, ↑↓ to navigate, Enter to select"
+

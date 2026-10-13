@@ -218,6 +218,7 @@ type MessageBundle struct {
 	Empty  map[string]string `yaml:"empty" json:"empty"`
 	Footer map[string]string `yaml:"footer" json:"footer"`
 	Banner map[string]string `yaml:"banner" json:"banner"`
+	Search map[string]string `yaml:"search" json:"search"`
 }
 
 // Get helper: 키 경로 또는 맵에서 안전하게 문자열 반환 (누락 시 fallback 반환)
@@ -238,6 +239,8 @@ func (m *MessageBundle) Get(section, key, fallback string) string {
 		targetMap = m.Footer
 	case "banner":
 		targetMap = m.Banner
+	case "search":
+		targetMap = m.Search
 	}
 
 	if targetMap != nil {

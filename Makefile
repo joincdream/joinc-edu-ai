@@ -1,4 +1,4 @@
-.PHONY: all build build-svelte serve dev test clean categories deploy install complexity complexity-cognit complexity-cyclo
+.PHONY: all build build-svelte index serve dev test clean categories deploy install complexity complexity-cognit complexity-cyclo
 
 BIN_DIR := bin
 BIN := $(BIN_DIR)/site-cli
@@ -26,6 +26,11 @@ build: $(BIN)
 build-svelte: $(BIN)
 	@echo "==> Building static site with Svelte 5 SSG engine..."
 	@$(BIN) build --theme templates/default-svelte
+
+# 2.2. 정적 검색 역색인 단독 컴파일 (dist/search/search-index.json 생성)
+index: $(BIN)
+	@echo "==> Building search index..."
+	@$(BIN) index
 
 # 3. 로컬 정적 사이트 서빙 (재컴파일 없이 dist/ 디렉터리 순수 서빙)
 serve: $(BIN)

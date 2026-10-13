@@ -60,6 +60,7 @@ func init() {
 	RootCmd.AddCommand(serveCmd)
 	RootCmd.AddCommand(deployCmd)
 	RootCmd.AddCommand(categoriesCmd)
+	RootCmd.AddCommand(indexCmd)
 }
 
 // Execute CLI 엔트리포인트 실행 함수

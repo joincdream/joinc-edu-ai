@@ -104,6 +104,19 @@ components:
       - "docs/architecture/detailed-design.md#8-배포기-계층"
     target_codebase:
       git_deployer: "tools/site-cli/internal/deployer/git.go"
+
+  - id: "search_indexer"
+    name: "정적 검색 역색인 컴파일러"
+    description: "마크다운 정제, CJK Bi-gram 및 영문 토큰화, dist/search/search-index.json 정적 역색인 컴파일"
+    living_specs:
+      - "task/TP-8_wasm_bm25_fulltext_search_plan.md"
+    target_codebase:
+      types: "tools/site-cli/internal/search/types.go"
+      sanitizer: "tools/site-cli/internal/search/sanitizer.go"
+      tokenizer: "tools/site-cli/internal/search/tokenizer.go"
+      indexer: "tools/site-cli/internal/search/indexer.go"
+    verification:
+      test_cmd: "cd tools/site-cli && go test -v ./internal/search/..."
 ---
 
 # `site-cli` OKF 스펙 및 하네스 마스터 인덱스
@@ -175,6 +188,7 @@ AI 에이전트가 `site-cli` 관련 작업(기능 추가, 리팩토링, 버그 
 | `site_builder` | 정적 사이트 일괄 렌더링, 리다이렉트 생성 | `internal/builder/` | `builder_test.go` |
 | `server_watcher` | fsnotify 로컬 감시 및 라이브 서빙 | `internal/server/` | 로컬 `make serve` 검증 |
 | `deployer` | gh-pages 브랜치 격리 GitOps 배포 | `internal/deployer/git.go` | GitOps dry-run 검증 |
+| `search_indexer` | CJK Bi-gram 정제 및 역색인 컴파일 | `internal/search/` | `internal/search/...` |
 
 ---
 

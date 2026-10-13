@@ -13,6 +13,7 @@ import (
 	"github.com/joincdream/joinc-ai.io/tools/site-cli/internal/markdown"
 	"github.com/joincdream/joinc-ai.io/tools/site-cli/internal/model"
 	"github.com/joincdream/joinc-ai.io/tools/site-cli/internal/parser"
+	"github.com/joincdream/joinc-ai.io/tools/site-cli/internal/search"
 	templateEngine "github.com/joincdream/joinc-ai.io/tools/site-cli/internal/template"
 )
 
@@ -238,6 +239,17 @@ func (b *Builder) Build() (*Result, error) {
 	// 12. 하위 호환 리다이렉트 페이지 생성
 	if err := b.generateRedirects(); err != nil {
 		return nil, fmt.Errorf("builder: generating redirects failed: %w", err)
+	}
+
+	// 13. 정적 검색 역색인 생성 (dist/search/search-index.json)
+	indexer := search.NewIndexer(b.opts.BaseURL)
+	searchIdx, err := indexer.CompilePosts(koPosts, enPosts)
+	if err != nil {
+		return nil, fmt.Errorf("builder: failed to compile search index: %w", err)
+	}
+	searchIndexPath := filepath.Join(b.opts.OutputDir, "search", "search-index.json")
+	if err := indexer.SaveToFile(searchIdx, searchIndexPath); err != nil {
+		return nil, fmt.Errorf("builder: failed to save search index: %w", err)
 	}
 
 	totalPosts := len(koTaxonomy.AllPosts) + len(enTaxonomy.AllPosts)

@@ -113,6 +113,17 @@
       </div>
 
       <nav class="flex items-center gap-3">
+        <!-- Quick Search Trigger Button -->
+        <button data-search-trigger class="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-500 bg-slate-100 hover:bg-slate-200/80 hover:text-slate-800 rounded-lg border border-slate-200 transition-all cursor-pointer" aria-label="Search">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <span class="hidden sm:inline">{{ if .Messages.Search.modal_title }}{{ .Messages.Search.modal_title }}{{ else }}Search{{ end }}</span>
+          <kbd class="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 bg-white border border-slate-200 rounded shadow-2xs">
+            <span class="text-xs">⌘</span>K
+          </kbd>
+        </button>
+
         <a href="{{ .BaseURL }}about/" class="px-3.5 py-1.5 text-sm font-medium transition-colors {{ if or (eq .CurrentPath "/about/") (eq .CurrentPath "/en/about/") }}bg-blue-50 text-blue-700 border border-blue-200 rounded-lg font-semibold{{ else }}text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg{{ end }}">
           {{ .Messages.Nav.about }}
         </a>
@@ -295,6 +306,46 @@
       }
     })();
   </script>
+
+  <!-- Full-Text Search Modal (Pure JS BM25) -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs p-4 sm:p-6 md:p-20 flex justify-center items-start overflow-y-auto" data-msg-empty="{{ .Messages.Search.no_results }}">
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto sm:my-0">
+      
+      <!-- Modal Header / Search Bar -->
+      <div class="p-4 border-b border-slate-100 flex items-center gap-3">
+        <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input id="search-input" type="search" placeholder="{{ .Messages.Search.placeholder }}" autocomplete="off" spellcheck="false" class="flex-1 bg-transparent border-none text-slate-900 placeholder:text-slate-400 text-sm sm:text-base focus:outline-hidden" />
+        <span id="search-count" class="text-xs text-blue-600 font-semibold px-2 py-0.5 rounded-full bg-blue-50"></span>
+        <button id="search-close-btn" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Close search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Language Filter Tabs -->
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <div class="flex items-center gap-1">
+          <button data-search-tab="ko" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-colors">{{ .Messages.Search.tab_ko }}</button>
+          <button data-search-tab="en" class="px-2.5 py-1 text-xs font-medium rounded-md transition-colors">{{ .Messages.Search.tab_en }}</button>
+          <button data-search-tab="all" class="px-2.5 py-1 text-xs font-medium rounded-md transition-colors">{{ .Messages.Search.tab_all }}</button>
+        </div>
+        <span class="hidden sm:inline text-slate-400">{{ .Messages.Search.hint }}</span>
+      </div>
+
+      <!-- Search Results Area -->
+      <div id="search-results" class="max-h-[60vh] overflow-y-auto p-3 overscroll-contain">
+        <div class="py-12 text-center text-slate-400 text-sm">
+          <p>{{ .Messages.Search.placeholder }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Client Script -->
+  <script defer src="/assets/js/search-client.js"></script>
 </body>
 </html>
 {{ end }}

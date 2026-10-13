@@ -42,3 +42,14 @@ banner:
   detected_text: "🌐 이 콘텐츠의 영문 버전이 제공됩니다."
   switch_btn: "영문 사이트로 이동"
   dismiss_btn: "닫기"
+
+search:
+  modal_title: "전문 검색"
+  placeholder: "제목, 본문 내용 검색 (단축키: Cmd+K 또는 /)"
+  no_results: "검색 결과가 없습니다."
+  results_count: "개의 검색 결과"
+  tab_all: "전체"
+  tab_ko: "한국어"
+  tab_en: "English"
+  hint: "ESC 키로 닫기, ↑↓ 키로 이동, Enter 키로 선택"
+

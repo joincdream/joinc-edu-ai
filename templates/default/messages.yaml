@@ -36,7 +36,7 @@ footer:
   powered_by: "Built with Static GitOps Engine & Hosted on GitHub Pages"
 
 search:
-  modal_title: "전문 검색"
+  modal_title: "검색"
   placeholder: "기술 포스트 검색 (Cmd+K)"
   no_results: "검색 결과가 없습니다."
   results_count: "개의 검색 결과"

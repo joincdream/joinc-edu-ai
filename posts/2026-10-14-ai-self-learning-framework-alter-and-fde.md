@@ -1,18 +1,18 @@
 ---
 title: "AI 기반 자기주도 학습 프레임워크(ALTER)와 FDE: AI 시대 소프트웨어 엔지니어의 지속 가능한 성장"
+description: "인간과 AI 지능의 본질적 차이를 짚어보고, 두 지능이 올바르게 협업하기 위한 안전장치로서 ALTER 프레임워크를 설명합니다. 최신 프론티어 AI의 실증 데이터와 교육공학 원리로 그 유효성을 검증하며, 이를 현장 주도적 엔지니어(FDE)의 자율 탐색·학습·테스트·개발 라이프사이클로 확장하여 엔지니어의 지속 가능한 성장 원동력을 제시합니다."
 category: "Harness Engineering"
+status: published
+date: 2026-10-14
 tags:
-  - "FDE"
-  - "Self-Learning"
-  - "ALTER"
-  - "Harness Engineering"
-  - "Software Engineering"
-  - "SDLC"
-created_date: "2026-10-13"
-published_date: "2026-10-13"
-status: "draft"
-draft: true
-summary: "인간과 AI 지능의 본질적 차이를 짚어보고, 두 지능이 올바르게 협업하기 위한 안전장치로서 ALTER 프레임워크를 설명합니다. 최신 프론티어 AI의 실증 데이터와 교육공학 원리로 그 유효성을 검증하며, 이를 현장 주도적 엔지니어(FDE)의 자율 탐색·학습·테스트·개발 라이프사이클로 확장하여 엔지니어의 지속 가능한 성장 원동력을 제시합니다."
+  - FDE
+  - Self-Learning
+  - ALTER
+  - Harness Engineering
+  - Software Engineering
+  - SDLC
+created_date: 2026-10-13
+published_date: 2026-10-14
 ---
 
 # AI 기반 자기주도 학습 프레임워크(ALTER)와 FDE: 엔지니어의 지속 가능한 성장
@@ -229,7 +229,7 @@ flowchart TD
 
 이러한 에디터 과정은 AI를 활용할 때 마주하는 가장 깊은 불안, 즉 **"결과물은 그럴듯하게 나왔지만 내가 만든 것이 아니라는 허탈감(소유감의 상실)"** 과 **"이 과정에서 과연 내 지식이 쌓이고 실력이 성장했는가에 대한 근본적인 의구심"을** 명쾌하게 해결합니다. 영화감독이 모든 장면을 직접 카메라로 촬영하지 않아도 온전히 **‘감독의 작품’** 으로 인정받는 이유는, 작품의 궁극적 목표를 정의하고, 서사의 호흡을 조율하며, 무엇을 버리고 취할지 최종 판단한 주체가 감독이기 때문입니다. 모든 것을 AI에게 무비판적으로 일임했다면 애초에 **"목표가 빗나갔으니 다시 잡아라"라는 방향타의 제동조차 걸 수 없었을 것** 입니다. **목적과 구조를 직접 설계하고, 가상 독자의 시선에서 마찰을 검증하며, AI 에디터와 집요하게 피드백을 주고받아 완성해 냈을 때 비로소 그 산출물은 '허탈한 복붙'이 아니라 온전히 '내 지식의 증명이자 나의 소프트웨어'가 됩니다.**
 
-학계의 최신 평가 연구인 **전략적 프롬프팅 척도(SPS)**와 **SYNC 모델** 역시 AI 답변에 생각을 통째로 맡겨버리는 태도(Offloading)를 벗어나, 오류를 비판적으로 감시하고 스스로 글의 논리와 구조를 바로잡는 주도적 태도(Onloading)야말로 진정한 지적 성취의 척도임을 입증하고 있습니다.
+학계의 최신 평가 연구인 **전략적 프롬프팅 척도(SPS)** 와 **SYNC 모델** 역시 AI 답변에 생각을 통째로 맡겨버리는 태도(Offloading)를 벗어나, 오류를 비판적으로 감시하고 스스로 글의 논리와 구조를 바로잡는 주도적 태도(Onloading)야말로 진정한 지적 성취의 척도임을 입증하고 있습니다.
 
 ---
 
@@ -263,6 +263,7 @@ flowchart TD
     classDef out fill:#f8fafc,stroke:#64748b,color:#0f172a,rx:8px;
 
     subgraph S1 ["<b>Step 1: 자기주도 탐색 (Advisor)</b>"]
+        direction LR
         A1["🧠 <b>A - Advisor</b><br/>지식 조망 & 제외 목록"]:::alter
         F1["🧭 <b>현장 문제 정의 & Scope 설정</b><br/>Autonomous Exploration"]:::fde
         O1["📄 비즈니스 목표 & 제외 목록 명세"]:::out
@@ -270,6 +271,7 @@ flowchart TD
     end
 
     subgraph S2 ["<b>Step 2: 도메인 지식 파악 (Librarian)</b>"]
+        direction LR
         A2["📚 <b>L - Librarian</b><br/>노이즈 차단 & 원천 격리"]:::alter
         F2["🎯 <b>도메인 스펙 & 레거시 분석</b><br/>Domain Grounding"]:::fde
         O2["📦 OKF / ADR / 인터페이스 계약"]:::out
@@ -277,6 +279,7 @@ flowchart TD
     end
 
     subgraph S3 ["<b>Step 3: 인터랙티브 개발 (Tutor)</b>"]
+        direction LR
         A3["💡 <b>T - Tutor</b><br/>1:1 결함 진단"]:::alter
         F3["💻 <b>모듈별 구현 & 지식 내재화</b><br/>Interactive Implementation"]:::fde
         O3["🧩 완전히 이해하고 통제하는 코드"]:::out
@@ -284,6 +287,7 @@ flowchart TD
     end
 
     subgraph S4 ["<b>Step 4: 결정론적 테스트 (Editor)</b>"]
+        direction LR
         A4["✍️ <b>E - Editor</b><br/>F1 텔레메트리 악마의 변호인"]:::alter
         F4["🛡️ <b>엄격한 테스트 & 퇴고</b><br/>Deterministic Testing"]:::fde
         O4["🚀 100% Green 빌드 & 테스트"]:::out
@@ -291,6 +295,7 @@ flowchart TD
     end
 
     subgraph S5 ["<b>Step 5: 아키텍처 진화 (Roommate)</b>"]
+        direction LR
         A5["🎨 <b>R - Roommate</b><br/>다학제적 패턴 융합"]:::alter
         F5["🔄 <b>타 분야 패턴 접목 & 리팩토링</b><br/>Continuous Evolution"]:::fde
         O5["💎 영구화된 아키텍처 자산"]:::out
@@ -340,7 +345,7 @@ AI 에디터에게 악마의 변호인 모드를 지시하여 극단적 트래�
 
 #### 1. Obsidian 기반 지식 및 코드 통합 관리 (Local KMS & SSOT)
 
-![Obsidian을 활용한 문서 및 코드 통합 관리 환경](../assets/obsidian-kms.png)
+![Obsidian을 활용한 문서 및 코드 통합 관리 환경](assets/obsidian-kms.png)
 
 첫 번째 이미지는 **Obsidian을 활용한 로컬 지식 관리 시스템(KMS)** 입니다. 좌측 파일 탐색기에서 볼 수 있듯, 저는 단순 메모만 옵시디언에 두지 않습니다. 외부 강연이나 논문을 정제한 **Research 문서**(`posts/Research/`), AI와 문답하며 다듬어가는 **Draft 문서**(`posts/drafts/`), 최종 발행된 **Post 문서**(`posts/`), 그리고 이 문서들을 정적 웹사이트로 빌드하여 GitHub Pages에 배포하기 위한 **Go 기반 사이트 빌더 코드**(`tools/site-cli/`)와 에이전트 행동 헌장(`AGENTS.md`)까지 모두 단일 로컬 볼트(Git 저장소) 안에서 통합 관리합니다.
 
@@ -348,7 +353,7 @@ AI 에디터에게 악마의 변호인 모드를 지시하여 극단적 트래�
 
 #### 2. Antigravity CLI와 자체 제작 Jira 툴을 통한 작업 계획 및 실행 통제
 
-![Antigravity CLI와 자체 제작 Jira CLI 도구를 결합한 에이전트 협업 워크플로우](../assets/Antigravity-jira.png)
+![Antigravity CLI와 자체 제작 Jira CLI 도구를 결합한 에이전트 협업 워크플로우](assets/Antigravity-jira.png)
 
 두 번째 이미지는 터미널에서 동작하는 **Antigravity CLI 에이전트와 커스텀 툴체인** 입니다. 저는 옵시디언 볼트에 축적된 마크다운 문서와 아키텍처 스펙을 단일 진실 원천(SSOT) 컨텍스트로 삼아 Antigravity CLI와 대화하고, 그 추론 및 편집 결과를 다시 옵시디언 볼트에 직접 저장하는 양방향 루프를 운영합니다.
 
@@ -379,15 +384,15 @@ AI 에디터에게 악마의 변호인 모드를 지시하여 극단적 트래�
 > [!WARNING] 리포트 활용 시 유의사항 (참고용)
 > 본 평가 리포트는 인간-AI 상호작용의 질적 패턴을 가시화하기 위한 탐색적 시도입니다. 아직 학계와 산업계에서 단일 표준으로 완전히 확립되지 않은 최신 프레임워크(SPS, SYNC, Aiming Thinking)를 준용하였으며, 절대적인 정량 척도가 아닌 **자신의 AI 대화 능력을 객관적으로 점검하고 개선하기 위한 '실전 참고 목적'으로 활용**하시기 바랍니다.
 
-### 이 리포트는 무엇이며 어떻게 만들어졌는가
+### 이 리포트는 어떻게 만들어졌는가
 
 AI와 인간이 협업해야만 진정한 공학적 성과를 만들어낼 수 있음이 실증되면서, 이제 시장에서는 단순히 AI 툴을 켜두는 것을 넘어 **"인간이 AI와 얼마나 높은 수준으로 대화하고 상호작용하는가(대화 및 협업 능력)"에 대한 평가가** 가장 결정적인 역량으로 부상하고 있습니다.
 
 이에 발맞추어 최근 인간-컴퓨터 상호작용(HCI) 및 인지과학 학계에서는 인간이 AI에게 주체성을 빼앗긴 채 생각을 멈추고 있는지, 아니면 AI를 나만의 엄격한 생각 도구로 부리고 있는지를 다회차(Multi-turn) 대화 세션 로그를 통해 측정하는 평가 프레임워크—대표적으로 **전략적 프롬프팅 척도(SPS, Strategic Prompting Scale)**, **SYNC 모델**, **Aiming Thinking** 등—를 활발히 개발하고 있습니다.
 
-실제로 독자 여러분께서 읽으신 **이 포스트 자체가 바로 필자와 AI 에이전트가 수십 차례 주고받은 치열한 대화 세션을 통해 탄생한 결과물** 입니다. 집필을 마친 후, 필자는 AI 에이전트에게 학계의 메타인지 평가 프레임워크를 적용하여 방금 우리가 나눈 **"인간과 AI 간의 대화 및 협업 능력"을 역으로 엄격히 평가해 달라고 요청** 했습니다.
+실제로 **이 포스트는 저와 AI 에이전트가 수십 차례 주고받은 치열한 대화 세션을 통해 탄생한 결과물** 입니다. 집필을 마친 후, 필자는 AI 에이전트에게 학계의 메타인지 평가 프레임워크를 적용하여 방금 우리가 나눈 **"인간과 AI 간의 대화 및 협업 능력"을 역으로 엄격히 평가해 달라고 요청** 했습니다.
 
-당시 필자가 세션 말미에 실제로 입력한 프롬프트는 다음과 같습니다:
+당시 입력한 프롬프트는 다음과 같습니다:
 
 > 💬 **[실제 세션에 입력한 평가 프롬프트]**  
 > *"지금까지 당신과 내가 나눈 대화 세션 전체를 'AI-인간 대화 메타인지 평가 프레임워크'로 정밀 감사(Audit)하여 리포트를 작성해달라. 각 평가 영역(목표 설정, 지식 검증, 소크라테스 문답, 전체 논리 및 구조 퇴고, 타 분야 간 통섭)마다 단순 점수 나열을 금지하고, 대화 로그에서 실제로 관측된 나의 구체적인 발화와 행동 근거(Evidence)를 반드시 명시해야 한다."*
@@ -397,6 +402,7 @@ AI와 인간이 협업해야만 진정한 공학적 성과를 만들어낼 수 �
 필자의 실제 집필 세션 감사 결과는 다음과 같습니다:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'xyChart': {'backgroundColor': '#ffffff', 'titleColor': '#0f172a', 'xAxisTitleColor': '#1e293b', 'xAxisLabelColor': '#0f172a', 'xAxisTickColor': '#475569', 'xAxisLineColor': '#475569', 'yAxisTitleColor': '#1e293b', 'yAxisLabelColor': '#0f172a', 'yAxisTickColor': '#475569', 'yAxisLineColor': '#475569', 'plotColorPalette': '#2563eb'}}}}%%
 xychart-beta
     title "인간-AI 메타인지 평가 5대 영역 점수 (종합: 96.8 / 100)"
     x-axis ["①목표·가드레일", "②정보 유효성", "③소크라테스", "④논리 구조 퇴고", "⑤타 분야 융합"]

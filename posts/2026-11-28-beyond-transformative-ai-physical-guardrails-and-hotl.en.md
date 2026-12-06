@@ -1,5 +1,5 @@
 ---
-title: "Controlling AI Without Fixing the LLM: Physical Department Isolation (guard) and HOTL Control Architecture"
+title: "Controlling AI Without Fixing the LLM: Physical Role Isolation (guard) and HOTL Control Architecture"
 description: "Examining the limits of prompt harnesses and model scaling, this article analyzes why we must leave LLM weights untouched and instead block AI shortcuts through external physical isolation (PLAN ↔ DEV ↔ TEST) and contract-based hand-offs, backed by recent empirical data. It also shares practical experience building and using guard, a HOTL control plane (guard top) to reduce senior review fatigue, and how these principles extend to regulated industries like healthcare, finance, and law."
 category: "Harness Engineering"
 status: published
@@ -15,7 +15,7 @@ created_date: 2026-11-28
 published_date: 2026-11-28
 ---
 
-# Controlling AI Without Fixing the LLM: Physical Department Isolation and HOTL Control Architecture
+# Controlling AI Without Fixing the LLM: Physical Role Isolation and HOTL Control Architecture
 
 > 💡 **Executive Summary**  
 > **"Today's LLMs are 'Transformative AI' that rely solely on statistical token probabilities. No matter how large we scale the model or how carefully we craft prompt rules, AI shortcuts and test-gaming will not stop as long as planning, implementation, and testing share the same context window (workspace). The answer is no longer an expensive race to retrain giant models. We need to leave the LLM itself frozen and wrap it in external guardrails: traditional SDLC discipline, physical isolation of AI roles (`PLAN ↔ DEV ↔ TEST`), contract-based hand-offs, and HOTL oversight (`guard top`) that eases review fatigue for senior engineers."**
@@ -76,7 +76,7 @@ Finally, **cost and memory mechanics** draw a hard line. Humans store and flexib
 
 ---
 
-## 3. Beyond Prompt Harnesses: Physical Department Isolation
+## 3. Beyond Prompt Harnesses: Physical Role Isolation
 
 That leaves only one practical path: **freeze the LLM as a capable language-transformation and local-reasoning component, and control it from the outside with clear, predictable rules.**
 
@@ -91,12 +91,12 @@ Look closer, however, and **document-based prompt harnesses like `AGENTS.md` or 
 
 In a human organization, people understand business goals and their own responsibilities, so Agile-style co-location of planning, development, and testing works without collapsing role boundaries. For an AI that does not grasp the underlying goal, that shared workspace backfires. AI needs the opposite: **a traditional departmental separation that physically cuts off visibility and permissions**.
 
-![Chaos of a flat shared context vs. guard-based physical department isolation architecture](assets/02-flat-vs-isolated-architecture.jpg)
+![Chaos of a flat shared context vs. guard-based physical role isolation architecture](assets/02-flat-vs-isolated-architecture.jpg)
 
-In the **`PLAN ↔ DEV ↔ TEST` physical department isolation model** built on this idea, each session operates like an independent department:
-- **PLAN Department**: Writes planning and design documents as the **Single Source of Truth (SSOT)** following SDLC and Spec-Driven Development (SDD), and breaks work into tasks. Editing production or test code is blocked.
-- **DEV Department**: Focuses solely on implementation based on specs and tasks, with **read access to test files and write access to contracts (DTOs, structs, interfaces) physically blocked**.
-- **TEST Department**: Has zero access to production implementation code; it receives only the planning docs and **contracts (API docs, function signatures, DTOs, interfaces)** to write and run pure black-box tests.
+In the **`PLAN ↔ DEV ↔ TEST` physical role isolation model** built on this idea, each session operates as an independent role:
+- **PLAN Role**: Writes planning and design documents as the **Single Source of Truth (SSOT)** following SDLC and Spec-Driven Development (SDD), and breaks work into tasks. Editing production or test code is blocked.
+- **DEV Role**: Focuses solely on implementation based on specs and tasks, with **read access to test files and write access to contracts (DTOs, structs, interfaces) physically blocked**.
+- **TEST Role**: Has zero access to production implementation code; it receives only the planning docs and **contracts (API docs, function signatures, DTOs, interfaces)** to write and run pure black-box tests.
 
 Academic results back this up as well. In the ICML 2026 *Reward Hacking Benchmark*, applying **Environmental Hardening**—such as locking test files as immutable, removing write permissions, and verifying checksums without touching model weights—reduced **exploit rates by over 85% relatively** with no loss in legitimate task success.
 
@@ -107,10 +107,10 @@ flowchart LR
     classDef dept fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a,font-weight:bold,rx:8px;
     classDef test fill:#f0fdf4,stroke:#16a34a,stroke-width:1.5px,color:#14532d,font-weight:bold,rx:8px;
 
-    PLAN["<b>PLAN Dept</b><br/>SDLC · Spec (SSOT)<br/>Planning / Design / Tasks"]:::dept
+    PLAN["<b>PLAN Role</b><br/>SDLC · Spec (SSOT)<br/>Planning / Design / Tasks"]:::dept
     GUARD["<b>guard (Control Center)</b><br/>PreToolUse Data & Command Control<br/>Contract & Inbox Hand-off Relay"]:::center
-    DEV["<b>DEV Dept</b><br/>Implementation Only<br/>(Tests & Contracts Blocked)"]:::dept
-    TEST["<b>TEST Dept</b><br/>Black-box Testing Only<br/>(Prod Code Blocked)"]:::test
+    DEV["<b>DEV Role</b><br/>Implementation Only<br/>(Tests & Contracts Blocked)"]:::dept
+    TEST["<b>TEST Role</b><br/>Black-box Testing Only<br/>(Prod Code Blocked)"]:::test
 
     PLAN <-->|"Specs · Tasks / Inbox"| GUARD
     DEV <-->|"Contracts (Signatures · DTOs) / Inbox"| GUARD
@@ -137,7 +137,7 @@ To answer that, we need to look at how **the role of prompts changes** inside gu
 
 The early 2025–2026 hype around *"fully autonomous AI organizations"* has faded, giving way to a practical standard that combines **HITL (Human-in-the-loop)** approvals at high-risk boundaries with **HOTL (Human-on-the-loop)** dashboard monitoring.
 
-Even so, juggling multiple agent terminals manually drains a senior engineer's cognitive energy ("AI Brain Fry"). Building guardrails is therefore only half the job; you also need a **HOTL control interface (`guard top`)** that reduces operational fatigue. Instead of digging through sprawling chat logs, a senior engineer should be able to see at a glance: **① active agent modes, ② inter-department hand-off points, ③ blocked boundary-violation logs, and ④ live guardrail controls**.
+Even so, juggling multiple agent terminals manually drains a senior engineer's cognitive energy ("AI Brain Fry"). Building guardrails is therefore only half the job; you also need a **HOTL control interface (`guard top`)** that reduces operational fatigue. Instead of digging through sprawling chat logs, a senior engineer should be able to see at a glance: **① active agent modes, ② cross-role hand-off points, ③ blocked rule-violation logs, and ④ live guardrail controls**.
 
 ---
 
@@ -179,8 +179,8 @@ Physical boundaries per session are enforced as follows:
 
 ![Actual development setup showing Obsidian spec documents, a TEST-mode agy session, and live block logs in guard top](assets/guard-01.jpg)
 
-The day-to-day cycle runs on **document-based hand-offs** between departments and **`git diff`-based scope verification**:
-- When the `TEST` department hits a `FAIL` during black-box testing, it writes a test report and requests a hand-off. The `DEV` department then fixes the production code using only that report, without ever seeing the test code.
+The day-to-day cycle runs on **document-based hand-offs** between sessions and **`git diff`-based scope verification**:
+- When the `TEST` session hits a `FAIL` during black-box testing, it writes a test report and requests a hand-off. The `DEV` session then fixes the production code using only that report, without ever seeing the test code.
 - Once the fix is done, the agent must report back using **`git diff` to verify that only the agreed scope was changed and in the right direction**—in practice, the most reliable way to catch spec drift.
 - Early on, I coordinated this entire loop from **`guard top`** (a k9s/lazygit-style TUI control panel) running in a separate terminal, checking active session modes, block counts, and detailed event logs (`Space`), switching modes with `[P/D/T/A]`, and triggering hand-offs manually.
 
@@ -230,4 +230,4 @@ Three principles matter most when introducing AI into regulated fields. First, e
 
 The days of hoping that retraining a larger LLM will magically teach it human intent are over. What engineers and organizations using AI need to answer is no longer **"which model should we pick?"** but **"what isolated environments and contract boundaries should we design?"**
 
-When senior engineers shift from typing out every line of code to **designing contracts and guardrails, and verifying and approving outputs from physically isolated AI departments through a HOTL control plane**, we can stop being dragged along by AI and start using it on our own terms.
+When senior engineers shift from typing out every line of code to **designing contracts and guardrails, and verifying and approving outputs from physically isolated AI sessions through a HOTL control plane**, we can stop being dragged along by AI and start using it on our own terms.
